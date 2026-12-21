@@ -1,0 +1,21 @@
+# Exported from Render on 2026-12-20T15:18:15Z
+version: "1"
+projects:
+  - name: ClimateCraft
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: ClimateCraft
+            runtime: python
+            repo: https://github.com/rahulde2007/ClimateCraft
+            plan: free
+            envVars:
+              - key: OPENWEATHER_API_KEY
+                sync: false
+              - key: GEMINI_API_KEY
+                sync: false
+            region: singapore
+            buildCommand: pip install -r requirements.txt
+            startCommand: gunicorn backend.alertsystem:app --bind 0.0.0.0:$PORT
+            autoDeployTrigger: commit

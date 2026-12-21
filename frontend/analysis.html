@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClimateCraft | Risk Analysis Dashboard</title>
+    <meta
+      name="description"
+      content="ClimateCraft — AI-Powered Climate & Disaster Intelligence Platform. Understand. Predict. Protect."
+    />
+    <meta property="og:site_name" content="ClimateCraft" />
+    <meta
+      property="og:title"
+      content="ClimateCraft | Climate Risk Analysis Dashboard"
+    />
+    <meta
+      property="og:description"
+      content="Understand. Predict. Protect. Analyze live weather, flood, heatwave, wildfire, cyclone, and drought risks."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://climatecraft.onrender.com/analysis.html"
+    />
+    <meta
+      property="og:image"
+      content="https://climatecraft.onrender.com/assets/climatecraft%20logo.png"
+    />
+    <meta property="og:image:alt" content="ClimateCraft Logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="ClimateCraft | Climate Risk Analysis Dashboard"
+    />
+    <meta
+      name="twitter:description"
+      content="Understand. Predict. Protect. Analyze live weather, flood, heatwave, wildfire, cyclone, and drought risks."
+    />
+    <meta
+      name="twitter:image"
+      content="https://climatecraft.onrender.com/assets/climatecraft%20logo.png"
+    />
+    <meta name="theme-color" content="#060a13" />
+
+    <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+    <link rel="icon" type="image/png" href="../assets/climatecraft%20logo.png" />
+    <link rel="apple-touch-icon" href="../assets/climatecraft%20logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="analysis.css" />
+
+    <!-- Leaflet GIS Map Library CDN -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <!-- Chart.js Library CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <!-- Floating Pill Navigation -->
+      <header class="top-nav rare-floating-nav">
+        <div class="rare-nav-container">
+          <!-- Left Island: Brand Capsule -->
+          <div class="rare-nav-left">
+            <a class="rare-brand-pill" href="index.html" aria-label="ClimateCraft home">
+              <img
+                src="../assets/climatecraft%20logo.png"
+                alt="ClimateCraft Logo"
+                class="rare-brand-logo"
+              />
+              <span class="rare-brand-text">ClimateCraft</span>
+            </a>
+          </div>
+
+          <!-- Center Island: Navigation Capsule -->
+          <div class="rare-nav-center">
+            <nav class="rare-menu-pill" id="primary-nav-links" aria-label="Primary navigation">
+              <a href="index.html" class="rare-menu-link">Home</a>
+              <a href="analysis.html" class="rare-menu-link active" aria-current="page">Dashboard</a>
+            </nav>
+          </div>
+
+          <!-- Right Island: Actions Group -->
+          <div class="rare-nav-right">
+            <div class="rare-actions-group">
+              <a class="rare-get-started-btn" href="#analysis-form">
+                Analyze Now
+              </a>
+              <button
+                id="mobile-menu-toggle"
+                class="rare-mobile-btn"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="rare-mobile-drawer"
+              >
+                <svg class="rare-icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" x2="20" y1="12" y2="12"></line>
+                  <line x1="4" x2="20" y1="6" y2="6"></line>
+                  <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+                <svg class="rare-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile dropdown drawer -->
+        <nav id="rare-mobile-drawer" class="rare-mobile-drawer" aria-label="Mobile navigation" hidden>
+          <a href="index.html" class="rare-mobile-link">Home</a>
+          <a href="analysis.html" class="rare-mobile-link active" aria-current="page">Dashboard</a>
+          <div class="rare-mobile-actions">
+            <a href="#analysis-form" class="rare-mobile-cta primary">Analyze Now</a>
+          </div>
+        </nav>
+      </header>
+
+      <main class="analysis-main">
+        <!-- Dashboard Header -->
+        <section class="glass-card dashboard-hero">
+          <div>
+            <span class="eyebrow">Climate Risk Analytics</span>
+            <h1>Live Weather, Multi-Hazard Scoring &amp; GIS Intelligence</h1>
+            <p>
+              Search any city or use your current GPS coordinates to inspect live
+              meteorology, 5-hazard risk indices, 5-day forecasts, and safety guidance.
+            </p>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat-pill">
+              <strong>Live API</strong>
+              <span>OpenWeather</span>
+            </div>
+            <div class="mini-stat-pill">
+              <strong>5 Hazards</strong>
+              <span>Real-time scoring</span>
+            </div>
+            <div class="mini-stat-pill">
+              <strong>GIS + Charts</strong>
+              <span>Interactive view</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Location Form -->
+        <section class="glass-card search-panel" id="analysis-form">
+          <div class="search-panel-header">
+            <div>
+              <h2>⚡ Climate Risk Analyzer</h2>
+              <p>Enter a location or select from autocomplete suggestions.</p>
+            </div>
+          </div>
+
+          <fieldset class="search-fieldset">
+            <legend class="sr-only">Location parameter fields</legend>
+            <div class="input-container">
+              <div class="input-group city-autocomplete">
+                <label for="city">City</label>
+                <input
+                  type="text"
+                  id="city"
+                  placeholder="Enter city name"
+                  autocomplete="off"
+                  aria-required="true"
+                />
+                <div
+                  id="city-suggestions"
+                  class="city-suggestions hidden"
+                  role="listbox"
+                  aria-label="City suggestions"
+                ></div>
+              </div>
+
+              <div class="input-group">
+                <label for="state">State / Region</label>
+                <input type="text" id="state" placeholder="Enter state" />
+              </div>
+
+              <div class="input-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" placeholder="Enter country" />
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="button-group">
+            <button id="analyze-btn" class="btn btn-primary" type="button" onclick="getWeatherData()">
+              Analyze Climate Risk
+            </button>
+            <button class="btn btn-secondary" type="button" onclick="useCurrentLocation()">
+              📍 Use Current Location
+            </button>
+            <button class="btn clear-btn" type="button" onclick="clearResults()">
+              🗑 Clear All
+            </button>
+          </div>
+
+          <div id="loading" class="loading hidden" role="status" aria-live="polite">
+            ⏳ Analyzing live weather data and hazard thresholds...
+          </div>
+
+          <div id="message-box" class="message-box hidden" role="alert"></div>
+
+          <div id="recent-search-container" class="recent-search-container">
+            <div class="recent-search-header">
+              <button id="toggle-history-btn" class="toggle-history-btn" type="button">
+                Recent Searches ▼
+              </button>
+              <button id="clear-history-btn" class="clear-history-btn" type="button">
+                🗑 Clear History
+              </button>
+            </div>
+            <div id="recent-search-wrapper" class="hidden-history">
+              <div id="recent-search-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Empty State (shown before first search) -->
+        <section id="analysis-empty-state" class="glass-card empty-dashboard-state">
+          <h3>Select a location to generate a live ClimateCraft report</h3>
+          <p>
+            Try one of the quick presets below or enter any city, state, and country above.
+          </p>
+          <div class="preset-cities">
+            <button type="button" class="btn btn-secondary preset-city-btn" data-city="Mumbai" data-state="Maharashtra" data-country="India">Mumbai, India</button>
+            <button type="button" class="btn btn-secondary preset-city-btn" data-city="Delhi" data-state="Delhi" data-country="India">Delhi, India</button>
+            <button type="button" class="btn btn-secondary preset-city-btn" data-city="London" data-state="England" data-country="United Kingdom">London, UK</button>
+            <button type="button" class="btn btn-secondary preset-city-btn" data-city="Tokyo" data-state="Tokyo" data-country="Japan">Tokyo, Japan</button>
+          </div>
+        </section>
+
+        <!-- Results Workspace -->
+        <section id="results" class="glass-card results-card hidden" aria-live="polite">
+          <div class="results-header">
+            <div>
+              <span class="results-kicker">Analysis Complete</span>
+              <h2 id="result-status">
+                Ready to review location risk
+              </h2>
+              <p id="result-summary">
+                Your live weather snapshot and risk analysis appear below.
+              </p>
+            </div>
+            <div class="status-pill" id="status-pill">Waiting for input</div>
+          </div>
+
+          <div class="location-box">
+            <div>
+              <h3>📌 Location Under Analysis</h3>
+              <p id="location"></p>
+            </div>
+            <small id="demo-mode-indicator" class="demo-indicator hidden">
+              ⚠️ Demo Mode Active: Serving simulated weather parameters.
+            </small>
+          </div>
+
+          <!-- Weather + Risk Grid + GIS Map -->
+          <div class="report-main-grid">
+            <div class="report-left-col">
+              <div class="section-title-sm">📍 Live Weather Report</div>
+              <div class="weather-grid">
+                <div class="weather-box">
+                  <h3>🌡 Temperature</h3>
+                  <p id="temperature"></p>
+                </div>
+                <div class="weather-box">
+                  <h3>💧 Humidity</h3>
+                  <p id="humidity"></p>
+                </div>
+                <div class="weather-box">
+                  <h3>🌧 Rainfall</h3>
+                  <p id="rainfall"></p>
+                </div>
+                <div class="weather-box">
+                  <h3>🌪 Wind Speed</h3>
+                  <p id="wind"></p>
+                </div>
+              </div>
+
+              <div class="section-title-sm section-title-sm--spaced">⚠ Climate Risk Analysis</div>
+              <div class="risk-grid-five">
+                <div class="risk-card flood" role="region" aria-labelledby="flood-title">
+                  <h3 id="flood-title">Flood Risk</h3>
+                  <p id="flood-risk" aria-live="polite"></p>
+                  <p class="risk-label" aria-live="polite">--</p>
+                  <p class="risk-description" aria-live="polite">--</p>
+                </div>
+                <div class="risk-card heat" role="region" aria-labelledby="heat-title">
+                  <h3 id="heat-title">Heat Risk</h3>
+                  <p id="heat-risk" aria-live="polite"></p>
+                  <p class="risk-label" aria-live="polite">--</p>
+                  <p class="risk-description" aria-live="polite">--</p>
+                </div>
+                <div class="risk-card wildfire" role="region" aria-labelledby="wildfire-title">
+                  <h3 id="wildfire-title">Wildfire Risk</h3>
+                  <p id="wildfire-risk" aria-live="polite"></p>
+                  <p class="risk-label" aria-live="polite">--</p>
+                  <p class="risk-description" aria-live="polite">--</p>
+                </div>
+                <div class="risk-card cyclone" role="region" aria-labelledby="cyclone-title">
+                  <h3 id="cyclone-title">Cyclone Risk</h3>
+                  <p id="cyclone-risk" aria-live="polite"></p>
+                  <p class="risk-label" aria-live="polite">--</p>
+                  <p class="risk-description" aria-live="polite">--</p>
+                </div>
+                <div class="risk-card drought" role="region" aria-labelledby="drought-title">
+                  <h3 id="drought-title">Drought Risk</h3>
+                  <p id="drought-risk" aria-live="polite"></p>
+                  <p class="risk-label" aria-live="polite">--</p>
+                  <p class="risk-description" aria-live="polite">--</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-right-col">
+              <div class="section-title-sm">🗺 Interactive GIS Climate Map</div>
+              <div class="map-card-wrapper">
+                <div id="map"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="recommendations-panel" class="recommendations-panel hidden">
+            <h3>🛡 Safety Recommendations</h3>
+            <ul id="recommendations-list"></ul>
+          </div>
+
+          <div id="alert-box" class="alert-box hidden"></div>
+
+          <!-- 5-Day Forecast & Charts -->
+          <div class="forecast-section">
+            <div>
+              <div class="section-title-sm">📅 5-Day Weather &amp; Risk Forecast</div>
+              <p class="forecast-subtitle">
+                Daily atmospheric forecast and multi-hazard risk index projections.
+              </p>
+            </div>
+
+            <div class="forecast-cards-container" id="forecast-cards-container"></div>
+
+            <div class="charts-wrapper">
+              <div class="chart-container">
+                <h4>📈 Temperature &amp; Rainfall Forecast</h4>
+                <div class="canvas-holder">
+                  <canvas id="weatherChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-container">
+                <h4>🛡 Daily Climate Risk Index Trends</h4>
+                <div class="canvas-holder">
+                  <canvas id="riskChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alert Subscription & Dispatch Logs -->
+          <div class="alerts-center-section">
+            <div class="subscription-card">
+              <h3>🔔 Subscribe to Local Warnings</h3>
+              <p>
+                Register your email to receive simulated notification dispatches when
+                local risk levels exceed safety thresholds.
+              </p>
+
+              <form id="subscribe-form" class="subscribe-form">
+                <div class="subscribe-inputs">
+                  <input
+                    type="email"
+                    id="subscribe-email"
+                    placeholder="Enter your email"
+                    required
+                  />
+                  <select id="subscribe-type" aria-label="Warning type">
+                    <option value="all">All Warnings</option>
+                    <option value="flood">Flooding Only</option>
+                    <option value="heat">Extreme Heat Only</option>
+                    <option value="wildfire">Wildfire Danger Only</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" type="submit">Activate Alert Stream</button>
+              </form>
+              <div id="subscribe-success" class="subscribe-success-msg hidden">
+                ✓ Subscription active! Emergency dispatches routed to live logs.
+              </div>
+            </div>
+
+            <div class="dispatch-logs-card">
+              <h3>🛡 ClimateCraft Emergency Dispatch</h3>
+              <p>Live alert logs processed for this region:</p>
+              <div class="dispatch-logs-box" id="dispatch-logs-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Regional Temperature Trend (Open-Meteo) -->
+        <section id="trends-section" class="glass-card results-card">
+          <div class="chart-container">
+            <h4>🌡 7-Day Regional Temperature Trend (Open-Meteo)</h4>
+            <p class="trends-subtitle">
+              Daily max/min temperature curve updated for your analyzed coordinates.
+            </p>
+            <div class="canvas-holder">
+              <canvas id="temperatureChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer (Matches Homepage Butterfly-main 4-Column Minimal Dark Layout) -->
+    <footer id="contact" class="site-footer bf-footer" data-nav-theme="dark">
+      <div class="bf-footer-inner">
+        <div class="bf-footer-grid">
+          <div class="bf-footer-brand-col">
+            <a class="bf-footer-brand-link" href="index.html#home">
+              <img
+                src="../assets/climatecraft%20logo.png"
+                alt="ClimateCraft Logo"
+                class="bf-footer-brand-logo"
+                draggable="false"
+              />
+              <span class="bf-footer-brand-name">ClimateCraft</span>
+            </a>
+            <p class="bf-footer-brand-tagline">
+              AI-Powered Climate &amp; Disaster Intelligence Platform for proactive
+              weather risk awareness. Understand. Predict. Protect.
+            </p>
+            <p class="bf-footer-brand-credit">
+              Developed &amp; Designed -
+              <a
+                href="https://codewith-rahul.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bf-footer-brand-credit-link"
+              >Rahul De</a>
+            </p>
+          </div>
+
+          <nav class="bf-footer-nav-col" aria-label="Platform">
+            <h3 class="bf-footer-col-heading">PLATFORM</h3>
+            <ul class="bf-footer-nav-list">
+              <li><a href="index.html#home" class="bf-footer-nav-link">Home</a></li>
+              <li><a href="index.html#live-weather" class="bf-footer-nav-link">Live Weather Overview</a></li>
+              <li><a href="index.html#disasters" class="bf-footer-nav-link">Disaster Monitoring</a></li>
+              <li><a href="index.html#how-it-works" class="bf-footer-nav-link">How It Works</a></li>
+              <li><a href="index.html#ai-assistant" class="bf-footer-nav-link">AI Climate Assistant</a></li>
+            </ul>
+          </nav>
+
+          <nav class="bf-footer-nav-col" aria-label="Resources">
+            <h3 class="bf-footer-col-heading">RESOURCES</h3>
+            <ul class="bf-footer-nav-list">
+              <li><a href="index.html#faq" class="bf-footer-nav-link">FAQs</a></li>
+              <li><a href="index.html#disasters" class="bf-footer-nav-link">Services</a></li>
+              <li><a href="analysis.html" class="bf-footer-nav-link">Workspace</a></li>
+            </ul>
+          </nav>
+
+          <div class="bf-footer-join-col">
+            <h3 class="bf-footer-col-heading">CONNECT</h3>
+            <div class="bf-footer-social-row">
+              <a
+                class="bf-footer-social-circle bf-social-github"
+                href="https://github.com/rahulde2007/ClimateCraft"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ClimateCraft GitHub repository"
+              >
+                <span class="bf-social-tooltip" aria-hidden="true">GitHub</span>
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+              </a>
+              <a
+                class="bf-footer-social-circle bf-social-issues"
+                href="https://github.com/rahulde2007/ClimateCraft/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Report an issue on GitHub"
+              >
+                <span class="bf-social-tooltip" aria-hidden="true">Issues</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <rect x="6.9" y="2" width="2.2" height="8.2" rx="1.1" />
+                  <circle cx="8" cy="12.75" r="1.25" />
+                </svg>
+              </a>
+              <a
+                class="bf-footer-social-circle bf-social-discussions"
+                href="https://github.com/rahulde2007/ClimateCraft/discussions"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Discussions"
+              >
+                <span class="bf-social-tooltip" aria-hidden="true">Discussions</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M1.75 1h8.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 10.25 10H7.061l-2.574 2.573A1.458 1.458 0 0 1 2 11.543V10h-.25A1.75 1.75 0 0 1 0 8.25v-5.5C0 1.784.784 1 1.75 1ZM1.5 2.75v5.5c0 .138.112.25.25.25h1a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h3.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Zm13 2a.25.25 0 0 0-.25-.25h-.5a.75.75 0 0 1 0-1.5h.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 12H14v1.543a1.458 1.458 0 0 1-2.487 1.03L9.22 12.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.22 2.22v-2.19a.75.75 0 0 1 .75-.75h1a.25.25 0 0 0 .25-.25Z" />
+                </svg>
+              </a>
+            </div>
+
+            <form id="footer-subscribe-form" class="bf-footer-subscribe-form">
+              <input
+                id="footer-subscribe-input"
+                type="email"
+                class="bf-footer-subscribe-input"
+                placeholder="Enter your email"
+                required
+                aria-label="Email address"
+              />
+              <button id="footer-subscribe-btn" type="submit" class="bf-footer-subscribe-btn">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="bf-footer-bottom-bar">
+          <p class="bf-footer-copyright">&copy; 2026 ClimateCraft. All rights reserved.</p>
+          <nav class="bf-footer-meta-links" aria-label="Project metadata">
+            <a href="https://github.com/rahulde2007/ClimateCraft/blob/main/LICENCE" target="_blank" rel="noopener noreferrer" class="bf-footer-meta-link">MIT License</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating ClimateBot -->
+    <button
+      id="chatbot-toggle"
+      class="chatbot-toggle"
+      type="button"
+      aria-controls="chatbot-panel"
+      aria-expanded="false"
+      aria-label="Open ClimateBot"
+      title="Open ClimateBot"
+    >
+      <img
+        src="../assets/chatbot%20logo.png"
+        alt="ClimateBot Logo"
+        class="chatbot-toggle-logo"
+      />
+    </button>
+
+    <section
+      id="chatbot-panel"
+      class="chatbot-panel hidden"
+      aria-label="ClimateBot chat panel"
+    >
+      <div class="chatbot-header">
+        <div class="chatbot-header-brand">
+          <span class="chatbot-brand-mark">
+            <img
+              src="../assets/chatbot%20logo.png"
+              alt="ClimateBot Logo"
+              class="chatbot-header-logo"
+            />
+          </span>
+          <div>
+            <strong>ClimateBot Assistant</strong>
+          </div>
+        </div>
+        <button
+          id="chatbot-close"
+          class="chatbot-close"
+          type="button"
+          aria-label="Close chatbot"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="chatbot-messages" class="chatbot-messages">
+        <div class="chatbot-empty">Start a conversation.</div>
+      </div>
+
+      <form id="chatbot-form" class="chatbot-form">
+        <span id="chatbot-context-badge"></span>
+        <div class="cc-chat-input-glow">
+          <div class="cc-chat-glow" aria-hidden="true"></div>
+          <div class="cc-chat-dark-frame" aria-hidden="true"></div>
+          <div class="cc-chat-dark-frame" aria-hidden="true"></div>
+          <div class="cc-chat-dark-frame" aria-hidden="true"></div>
+          <div class="cc-chat-white-frame" aria-hidden="true"></div>
+          <div class="cc-chat-border-frame" aria-hidden="true"></div>
+          <div class="cc-chat-input-box">
+            <textarea
+              id="chatbot-input"
+              class="cc-chat-input"
+              rows="2"
+              maxlength="500"
+              placeholder="Type a message"
+              autocomplete="off"
+            ></textarea>
+            <button
+              type="submit"
+              id="chatbot-send-btn"
+              class="cc-chat-send"
+              aria-label="Send message"
+              disabled
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+                <path d="m21.854 2.147-10.94 10.939"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div id="chatbot-status" class="chatbot-status hidden"></div>
+    </section>
+
+    <script src="navbar.js"></script>
+    <script src="analysis.js"></script>
+    <script src="chatbot.js"></script>
+  </body>
+</html>

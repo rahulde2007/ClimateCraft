@@ -1,0 +1,11 @@
+{
+  "name": "climatecraft",
+  "version": "1.0.0",
+  "description": "AI-Powered Climate & Disaster Intelligence Platform — ClimateCraft",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server frontend -c-1"
+  },
+  "author": "Kushal",
+  "license": "MIT"
+}

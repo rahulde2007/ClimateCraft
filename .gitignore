@@ -1,0 +1,12 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local Python virtual environment
+.venv/
+
+# Local environment secrets (preserve .env.example)
+.env
+.env.*
+!.env.example
