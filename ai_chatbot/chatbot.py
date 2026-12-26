@@ -22,7 +22,7 @@ load_dotenv()
 logger = logging.getLogger("climatecraft.chatbot")
 
 BOT_NAME = "ClimateBot"
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_API_URL = (
     f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 )
@@ -248,9 +248,7 @@ def generate_gemini_response(
         },
         "contents": contents,
         "generationConfig": {
-            "temperature": 0.4,
             "maxOutputTokens": 800,
-            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
 
@@ -265,7 +263,25 @@ def generate_gemini_response(
             timeout=GEMINI_TIMEOUT_SECONDS,
         )
         if resp.status_code != 200:
-            logger.warning("Gemini API returned HTTP %s; using knowledge-base fallback.", resp.status_code)
+            error_message = ""
+            try:
+                response_body = resp.json()
+                error_body = (
+                    response_body.get("error", {})
+                    if isinstance(response_body, dict)
+                    else {}
+                )
+                if isinstance(error_body, dict):
+                    message = error_body.get("message", "")
+                    if isinstance(message, str):
+                        error_message = message.replace(api_key, "[REDACTED]")[:500]
+            except ValueError:
+                error_message = "Response body was not valid JSON."
+            logger.warning(
+                "Gemini API returned HTTP %s: %s; using knowledge-base fallback.",
+                resp.status_code,
+                error_message or "No error message in response.",
+            )
             return None
 
         data = resp.json()
